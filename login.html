@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +11,7 @@
     <div class="header-inner">
       <a href="index.html" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        Collections
+        AO3 Organizer
       </a>
 
       <nav class="nav-links" aria-label="Main nav"></nav>
@@ -55,6 +55,10 @@
 
       <button type="submit" class="btn-primary btn-full">Log in</button>
       <p id="message" class="message" aria-live="polite"></p>
+
+      <p class="auth-switch">
+        Don't have an account? <a href="register.html">Sign up</a>
+      </p>
     </form>
   </main>
 
@@ -65,7 +69,7 @@
       const msg = document.getElementById('message');
 
       // Fetch cuando se conecte a supabase
-      msg.textContent = `Ready to autenticate "${username}".`;
+      msg.textContent = `Ready to authenticate "${username}".`;
     });
   </script>
 </body>

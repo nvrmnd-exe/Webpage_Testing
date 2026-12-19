@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign up · AO3 Organizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        AO3 Organizer
+      </a>
+
+      <nav class="nav-links" aria-label="Main nav"></nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn-ghost">← Back to home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="login-container">
+    <form class="login-card" id="registerForm">
+      <div class="login-header">
+        <h1>Sign up</h1>
+        <p>Create an account to organize your collections and stories</p>
+      </div>
+
+      <div class="security-notice">
+        <strong>Heads up:</strong> This is a personal project and isn't built with enterprise-level security. Please don't reuse a password you use elsewhere.
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="your_username"
+          maxlength="50"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="••••••••"
+          minlength="6"
+          autocomplete="new-password"
+          aria-describedby="passwordHelp"
+          required
+        />
+        <small id="passwordHelp" class="field-hint">
+          Must be at least 6 characters long.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="••••••••"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">Create account</button>
+      <p id="message" class="message" aria-live="polite"></p>
+
+      <p class="auth-switch">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const msg = document.getElementById('message');
+
+      if (password !== confirmPassword) {
+        msg.style.color = '#b91c1c';
+        msg.textContent = 'Passwords do not match.';
+        return;
+      }
+
+      msg.style.color = '';
+      // Fetch cuando se conecte a supabase
+      msg.textContent = `Ready to register "${username}" (${email}).`;
+    });
+  </script>
