@@ -32,8 +32,8 @@
     if (username) {
       const actions = document.querySelector('.nav-actions');
       actions.innerHTML = `
-        <span class="nav-link">${username}</span>
-        <button id="logoutBtn" class="btn-ghost" type="button">Log out</button>
+        <a href="user.html" class="nav-link">${username}</a>
+        <button id="logoutBtn" class="btn-primary" type="button">Log out</button>
       `;
 
       document.getElementById('logoutBtn').addEventListener('click', () => {
