@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections · AO3 Organizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        AO3 Organizer
+      </a>
+
+      <nav class="nav-links" aria-label="Main nav">
+        <a href="collections.html" class="nav-link">Collections</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn-ghost">Log in</a>
+        <a href="register.html" class="btn-primary">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="empty-main">
+  </main>
+
+  <script>
+    const username = localStorage.getItem('ao3_username');
+    if (username) {
+      const actions = document.querySelector('.nav-actions');
+      actions.innerHTML = `
+        <a href="user.html" class="nav-link">${username}</a>
+        <button id="logoutBtn" class="btn-primary" type="button">Log out</button>
+      `;
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('ao3_username');
+        window.location.href = 'index.html';
+      });
+    }
+  </script>
+</body>
+</html>
