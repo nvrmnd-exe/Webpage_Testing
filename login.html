@@ -62,14 +62,39 @@
     </form>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script>
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
       const msg = document.getElementById('message');
 
-      // Fetch cuando se conecte a supabase
-      msg.textContent = `Ready to authenticate "${username}".`;
+      msg.style.color = '';
+      msg.textContent = 'Logging in...';
+
+      const { data, error } = await sb
+        .from('users')
+        .select('username')
+        .eq('username', username)
+        .eq('password', password)
+        .maybeSingle();
+
+      if (error) {
+        msg.style.color = '#b91c1c';
+        msg.textContent = error.message;
+        return;
+      }
+
+      if (!data) {
+        msg.style.color = '#b91c1c';
+        msg.textContent = 'Invalid username or password.';
+        return;
+      }
+
+      localStorage.setItem('ao3_username', data.username);
+      window.location.href = 'index.html';
     });
   </script>
 </body>

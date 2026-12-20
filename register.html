@@ -97,8 +97,10 @@
     </form>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script>
-    document.getElementById('registerForm').addEventListener('submit', (e) => {
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const username = document.getElementById('username').value.trim();
       const email = document.getElementById('email').value.trim();
@@ -113,7 +115,23 @@
       }
 
       msg.style.color = '';
-      // Fetch cuando se conecte a supabase
-      msg.textContent = `Ready to register "${username}" (${email}).`;
+      msg.textContent = 'Creating account...';
+
+      const { error } = await sb
+        .from('users')
+        .insert([{ username, email, password }]);
+
+      if (error) {
+        msg.style.color = '#b91c1c';
+        if (error.code === '23505') {
+          msg.textContent = 'That username or email is already taken.';
+        } else {
+          msg.textContent = error.message;
+        }
+        return;
+      }
+
+      msg.style.color = '#0f2f2c';
+      msg.textContent = `Account created for "${username}"! You can log in now.`;
     });
   </script>

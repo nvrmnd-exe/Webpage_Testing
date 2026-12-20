@@ -14,9 +14,7 @@
         AO3 Organizer
       </a>
 
-      <!--  -->
       <nav class="nav-links" aria-label="Main nav">
-        <!-- -->
       </nav>
 
       <div class="nav-actions">
@@ -27,7 +25,22 @@
   </header>
 
   <main class="empty-main">
-    <!--  -->
   </main>
+
+  <script>
+    const username = localStorage.getItem('ao3_username');
+    if (username) {
+      const actions = document.querySelector('.nav-actions');
+      actions.innerHTML = `
+        <span class="nav-link">${username}</span>
+        <button id="logoutBtn" class="btn-ghost" type="button">Log out</button>
+      `;
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('ao3_username');
+        window.location.reload();
+      });
+    }
+  </script>
 </body>
 </html>
