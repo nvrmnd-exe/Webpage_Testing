@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profile · AO3 Organizer</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
@@ -22,27 +22,190 @@
     </div>
   </header>
 
-  <main class="empty-main">
-    <!-- Empty for now -->
+  <main class="profile-container">
+    <section class="profile-card">
+      <div class="login-header">
+        <h1>User profile</h1>
+        <p>Manage your account details.</p>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-top">
+          <div class="detail-info">
+            <span class="detail-label">Username</span>
+            <span class="detail-value" id="displayUsername">Loading...</span>
+          </div>
+          <button type="button" class="btn-ghost" id="toggleUsernameBtn">Change</button>
+        </div>
+
+        <form id="usernameForm" class="edit-form hidden">
+          <input
+            type="text"
+            id="newUsername"
+            name="newUsername"
+            placeholder="New username"
+            maxlength="50"
+            required
+          />
+          <div class="edit-actions">
+            <button type="submit" class="btn-primary">Save</button>
+            <button type="button" class="btn-ghost" id="cancelUsernameBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-top">
+          <div class="detail-info">
+            <span class="detail-label">Email</span>
+            <span class="detail-value" id="displayEmail">Loading...</span>
+          </div>
+          <button type="button" class="btn-ghost" id="toggleEmailBtn">Change</button>
+        </div>
+
+        <form id="emailForm" class="edit-form hidden">
+          <input
+            type="email"
+            id="newEmail"
+            name="newEmail"
+            placeholder="new@email.com"
+            required
+          />
+          <div class="edit-actions">
+            <button type="submit" class="btn-primary">Save</button>
+            <button type="button" class="btn-ghost" id="cancelEmailBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script>
-    const username = localStorage.getItem('ao3_username');
-    if (!username) {
+    let currentUsername = localStorage.getItem('ao3_username');
+    const msg = document.getElementById('message');
+
+    if (!currentUsername) {
       window.location.href = 'login.html';
-    } else {
+    }
+
+    function updateHeader(username) {
       document.title = `${username} · AO3 Organizer`;
       const actions = document.querySelector('.nav-actions');
       actions.innerHTML = `
         <a href="user.html" class="nav-link">${username}</a>
         <button id="logoutBtn" class="btn-primary" type="button">Log out</button>
       `;
-
       document.getElementById('logoutBtn').addEventListener('click', () => {
         localStorage.removeItem('ao3_username');
         window.location.href = 'index.html';
       });
     }
+
+    async function loadUserDetails() {
+      const { data, error } = await sb
+        .from('users')
+        .select('username, email')
+        .eq('username', currentUsername)
+        .maybeSingle();
+
+      if (error || !data) {
+        msg.style.color = '#8f2d27';
+        msg.textContent = error ? error.message : 'User not found.';
+        return;
+      }
+
+      document.getElementById('displayUsername').textContent = data.username;
+      document.getElementById('displayEmail').textContent = data.email;
+      document.getElementById('newUsername').value = data.username;
+      document.getElementById('newEmail').value = data.email;
+    }
+
+    const usernameForm = document.getElementById('usernameForm');
+    const emailForm = document.getElementById('emailForm');
+
+    document.getElementById('toggleUsernameBtn').addEventListener('click', () => {
+      usernameForm.classList.toggle('hidden');
+      emailForm.classList.add('hidden');
+      msg.textContent = '';
+    });
+
+    document.getElementById('cancelUsernameBtn').addEventListener('click', () => {
+      usernameForm.classList.add('hidden');
+    });
+
+    document.getElementById('toggleEmailBtn').addEventListener('click', () => {
+      emailForm.classList.toggle('hidden');
+      usernameForm.classList.add('hidden');
+      msg.textContent = '';
+    });
+
+    document.getElementById('cancelEmailBtn').addEventListener('click', () => {
+      emailForm.classList.add('hidden');
+    });
+
+    usernameForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newUsername = document.getElementById('newUsername').value.trim();
+      if (!newUsername || newUsername === currentUsername) return;
+
+      msg.style.color = '';
+      msg.textContent = 'Updating username...';
+
+      const { error } = await sb
+        .from('users')
+        .update({ username: newUsername })
+        .eq('username', currentUsername);
+
+      if (error) {
+        msg.style.color = '#8f2d27';
+        msg.textContent = error.code === '23505'
+          ? 'That username is already taken.'
+          : error.message;
+        return;
+      }
+
+      currentUsername = newUsername;
+      localStorage.setItem('ao3_username', newUsername);
+      document.getElementById('displayUsername').textContent = newUsername;
+      updateHeader(newUsername);
+      usernameForm.classList.add('hidden');
+      msg.style.color = '#1b2423';
+      msg.textContent = 'Username updated.';
+    });
+
+    emailForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newEmail = document.getElementById('newEmail').value.trim();
+      if (!newEmail) return;
+
+      msg.style.color = '';
+      msg.textContent = 'Updating email...';
+
+      const { error } = await sb
+        .from('users')
+        .update({ email: newEmail })
+        .eq('username', currentUsername);
+
+      if (error) {
+        msg.style.color = '#8f2d27';
+        msg.textContent = error.code === '23505'
+          ? 'That email is already in use.'
+          : error.message;
+        return;
+      }
+
+      document.getElementById('displayEmail').textContent = newEmail;
+      emailForm.classList.add('hidden');
+      msg.style.color = '#1b2423';
+      msg.textContent = 'Email updated.';
+    });
+
+    updateHeader(currentUsername);
+    loadUserDetails();
   </script>
 </body>
 </html>
