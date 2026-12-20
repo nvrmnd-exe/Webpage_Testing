@@ -1,12 +1,13 @@
 :root {
-  --accent: #88d8d0;
-  --accent-dark: #5fb8af;
-  --accent-tint: #f1fbfa;
-  --ink: #1b2423;
-  --ink-muted: #5f6d6b;
-  --bg: #fcfdfd;
+  --accent: #88d8c0;
+  --accent-dark: #69c2a8;
+  --accent-deep: #244740;
+  --accent-tint: #dff4ed;
+  --ink: #244740;
+  --ink-muted: #537a71;
+  --bg: #f1f9f6;
   --surface: #ffffff;
-  --line: #d8e1e0;
+  --line: #c6e6dc;
   --danger-bg: #fdf3f2;
   --danger-line: #e4b4b0;
   --danger-ink: #8f2d27;
@@ -31,8 +32,8 @@ body {
 
 /* Header */
 .site-header {
-  background: var(--surface);
-  border-bottom: 2px solid var(--accent);
+  background: var(--accent);
+  border-bottom: 2px solid var(--accent-dark);
 }
 
 .header-inner {
@@ -46,9 +47,9 @@ body {
 }
 
 .brand {
-  color: var(--ink);
+  color: var(--accent-deep);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
 }
@@ -66,15 +67,15 @@ body {
 }
 
 .nav-link {
-  color: var(--ink-muted);
+  color: var(--accent-deep);
   text-decoration: none;
   font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .nav-link:hover {
-  color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
@@ -105,24 +106,43 @@ body {
 
 .btn-primary:hover {
   background: var(--accent-dark);
+  color: #ffffff;
+}
+
+/* En el header menta, el botón primario va en blanco para resaltar sin oscurecer */
+.site-header .btn-primary {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--accent-dark);
+}
+
+.site-header .btn-primary:hover {
+  background: var(--accent-tint);
 }
 
 .btn-ghost {
   background: transparent;
-  color: var(--ink-muted);
+  color: var(--ink);
   border: 1px solid transparent;
 }
 
 .btn-ghost:hover {
-  color: var(--ink);
-  border-color: var(--line);
   background: var(--accent-tint);
+  border-color: var(--line);
 }
 
 .btn-full {
   width: 100%;
   padding: 0.6rem;
   margin-top: 0.25rem;
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent-dark);
+}
+
+.btn-full:hover {
+  background: var(--accent-dark);
+  color: #ffffff;
 }
 
 /* Main */
@@ -154,6 +174,7 @@ body {
 .login-header h1 {
   font-size: 1.25rem;
   font-weight: 700;
+  color: var(--accent-deep);
   margin-bottom: 0.2rem;
 }
 
@@ -171,6 +192,7 @@ body {
 .form-group label {
   font-size: 0.84rem;
   font-weight: 600;
+  color: var(--accent-deep);
 }
 
 .form-group input {
@@ -179,7 +201,7 @@ body {
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--line);
   border-radius: 3px;
-  background: var(--bg);
+  background: #f8fcfb;
   color: var(--ink);
 }
 
@@ -221,10 +243,10 @@ body {
 }
 
 .auth-switch a {
-  color: var(--ink);
+  color: var(--accent-deep);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--accent-dark);
   text-underline-offset: 3px;
 }
 
@@ -276,8 +298,8 @@ body {
 
 .detail-label {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ink-muted);
+  font-weight: 700;
+  color: var(--accent-dark);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -300,7 +322,7 @@ body {
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--line);
   border-radius: 3px;
-  background: var(--bg);
+  background: #f8fcfb;
   color: var(--ink);
 }
 
